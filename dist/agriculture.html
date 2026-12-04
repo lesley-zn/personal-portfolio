@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="数字农业管理平台完整项目案例：项目背景、调研分析、内容梳理、项目周期计划、视觉规范、地图设计、大屏动态效果与全部界面。">
+<title>数字农业管理平台 · 朱宁作品集</title>
+<link rel="icon" href="./assets/ui/cursor-black.svg">
+<link rel="stylesheet" href="./agriculture-case.css">
+</head>
+<body id="top">
+<main class="case-artboard agriculture-artboard" aria-label="数字农业管理平台项目设计画板">
+<h1 class="case-visually-hidden">数字农业管理平台</h1>
+<img class="agriculture-artboard-image" src="./assets/agriculture/agri-01-overview.webp" width="1920" height="1080" alt="数字农业管理平台项目概览" fetchpriority="high" decoding="async">
+<img class="agriculture-artboard-image" src="./assets/agriculture/agri-02-research.webp" width="1920" height="1080" alt="数字农业可视化调研分析" loading="lazy" decoding="async">
+<img class="agriculture-artboard-image" src="./assets/agriculture/agri-03-analysis.webp" width="1920" height="1080" alt="数字农业可视化分析过程" loading="lazy" decoding="async">
+<img class="agriculture-artboard-image" src="./assets/agriculture/agri-04-content-structure.webp" width="1920" height="1080" alt="数字农业可视化内容梳理" loading="lazy" decoding="async">
+<img class="agriculture-artboard-image" src="./assets/agriculture/agri-05-project-plan.webp" width="1920" height="1080" alt="数字农业可视化项目周期计划" loading="lazy" decoding="async">
+<img class="agriculture-artboard-image" src="./assets/agriculture/agri-06-visual-spec.webp" width="1920" height="2457" alt="数字农业可视化视觉规范" loading="lazy" decoding="async">
+<img class="agriculture-artboard-image" src="./assets/agriculture/agri-07-map-design.webp" width="1920" height="1747" alt="数字农业可视化地图设计" loading="lazy" decoding="async">
+<img class="agriculture-artboard-image" src="./assets/agriculture/agri-08-visual-spec-detail.webp" width="1920" height="3064" alt="数字农业可视化视觉规范细节" loading="lazy" decoding="async">
+<img class="agriculture-artboard-image" src="./assets/agriculture/agri-09-dashboard-poster.webp" width="1920" height="1080" alt="数字农业可视化大屏界面动态效果" loading="lazy" decoding="async">
+<img class="agriculture-artboard-image" src="./assets/agriculture/agri-10-screen-detail.webp" width="1920" height="2896" alt="数字农业可视化界面细节一" loading="lazy" decoding="async">
+<img class="agriculture-artboard-image" src="./assets/agriculture/agri-11-screen-detail-2.webp" width="1920" height="2647" alt="数字农业可视化界面细节二" loading="lazy" decoding="async">
+<img class="agriculture-artboard-image" src="./assets/agriculture/agri-12-all-screens.webp" width="1920" height="1080" alt="数字农业可视化全部界面" loading="lazy" decoding="async">
+<!-- 第 9 段原为自动播放视频（大屏动态效果），此处使用视频封面帧替代。
+     如需恢复动效，把原视频存为 assets/agriculture/agri-09-dashboard.mp4，
+     再将上面的 poster 图替换为：
+     <video class="agriculture-artboard-image" src="./assets/agriculture/agri-09-dashboard.mp4" poster="./assets/agriculture/agri-09-dashboard-poster.webp" width="1920" height="1080" autoplay muted loop playsinline preload="metadata"></video> -->
+</main>
+<nav class="case-tools" aria-label="项目浏览">
+<a class="case-tool" href="./projects.html#agriculture" aria-label="返回项目">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 5.5 4 12l6.5 6.5"/><path d="M4 12h16"/></svg>
+<span class="case-tool-tip" aria-hidden="true">返回项目</span>
+</a>
+<button class="case-tool" type="button" data-case-zoom aria-label="放大查看" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg>
+<span class="case-tool-tip" aria-hidden="true">放大查看</span>
+</button>
+<a class="case-tool" href="#top" aria-label="回到顶部">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5V4.5"/><path d="M5.5 11 12 4.5 18.5 11"/></svg>
+<span class="case-tool-tip" aria-hidden="true">回到顶部</span>
+</a>
+</nav>
+<script>
+document.querySelectorAll("[data-case-zoom]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var on = document.body.classList.toggle("is-zoomed");
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) window.scrollTo({ left: 0, top: window.scrollY });
+  });
+});
+</script>
+</body>
+</html>
