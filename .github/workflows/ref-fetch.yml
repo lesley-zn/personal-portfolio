@@ -1,0 +1,35 @@
+name: ref-fetch
+
+on:
+  push:
+    branches: [ ref-tmp ]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch reference pages
+        run: |
+          mkdir -p _ref
+          for p in drone-platform agriculture-platform; do
+            curl -sSL --max-time 120 "https://fanfan-portfolio-site.vercel.app/$p" -o "_ref/$p.html" || true
+          done
+          # 抓取页面引用的样式与脚本
+          grep -oE '(href|src)="/[^"#?]+\.(css|js)"' _ref/*.html | sed 's/.*="//; s/"$//' | sort -u > _ref/_assets.txt || true
+          head -50 _ref/_assets.txt || true
+          while read -r a; do
+            fn=$(echo "$a" | tr '/' '_')
+            curl -sSL --max-time 90 "https://fanfan-portfolio-site.vercel.app$a" -o "_ref/$fn" || true
+          done < _ref/_assets.txt
+          ls -la _ref
+      - name: Commit
+        run: |
+          git config user.name "ref-bot"
+          git config user.email "ref-bot@users.noreply.github.com"
+          git add _ref
+          git commit -m "ref: fetch reference html" || echo "nothing to commit"
+          git push
