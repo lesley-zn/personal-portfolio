@@ -1,1 +1,690 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="机器人智能管控平台设计案例：项目背景、目标、架构、组件、部署与控制流程、完整界面及动态展示。"><title>机器人智能管控平台 · 朱宁作品集</title><link rel="stylesheet" href="./robot-drone.css?v=body-step-2"></head><body id="top"><main class="robot-story"><section class="hero"><h1 class="sr-only">机器人智能管控平台</h1><img src="./assets/robot-original/drone-style-hero.png" width="1920" height="1080" alt="机器人智能管控平台：浅色网格背景、斜向场景管理界面与蓝色立体元素" fetchpriority="high"></section><section id="background" class="board "><header class="chapter-head "><div><h2>项目背景</h2><span>About The Project</span></div><b>01</b></header><div class="intro"><p>机器人智能管控平台面向煤矿工作面巡检场景，围绕任务规划、机器人执行、实时监控与远程控制展开设计。</p><p>以工作面为巡检场景，关联执行机器人、任务路线及任务点，通过业务管理页面与可视化大屏呈现场景、设备状态和任务执行信息，让后台配置与现场监控形成连续的工作路径。</p><small>工作内容：需求分析 / 交互设计 / UI设计 / 可视化大屏　　项目阶段：部分需求与设计阶段</small></div><div class="three concept-cards"><article><div class="sculpture wave"><i></i><i></i><i></i><i></i><i></i></div><h3>场景与设备建立关联</h3><p>以场景组织机器人、路线与任务点。</p></article><article><div class="sculpture mesh"><i></i><i></i><i></i><i></i></div><h3>配置与执行形成路径</h3><p>从后台部署进入现场执行与监控。</p></article><article><div class="sculpture fins"><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>状态与信息保持一致</h3><p>用稳定层次组织任务、视频与状态。</p></article></div></section><section id="goals" class="board "><header class="chapter-head center"><div><h2>拆分设计目标</h2><span>Let’s break down the design goals</span></div><b>02</b></header><div class="goal-map"><div class="goal-side"><span>场景关联</span><span>任务配置</span><span>现场监控</span><span>设备控制</span></div><div class="goal-arrow">高效处理 <i>→</i></div><div class="goal-core">设计策略</div><div class="goal-arrow"><i>→</i> 清晰反馈</div><div class="goal-side"><span>对象明确</span><span>层次一致</span><span>状态可见</span><span>路径连续</span></div></div></section><section id="users" class="board "><header class="chapter-head "><div><h2>产品使用群体</h2><span>Product user groups</span></div><b>03</b></header><p class="section-lead">按现有业务任务梳理使用视角，以查看、配置和维护任务区分信息重点。</p><div class="user-table"><div class="user-row user-label"><strong>人群</strong><div><h3>巡检值守人员</h3><small>INSPECTION OPERATORS</small></div><div><h3>场景配置人员</h3><small>SCENE CONFIGURATION</small></div><div><h3>设备维护人员</h3><small>EQUIPMENT MAINTENANCE</small></div></div><div class="user-row"><strong>关注<br>信息</strong><div><h4>机器人与任务</h4><p>在线状态、当前任务、视频画面、现场异常与执行信息。</p></div><div><h4>场景与参数</h4><p>场景选择、机器人关联、任务点、功能点与控制参数。</p></div><div><h4>通信与设备</h4><p>设备状态、关联场景、采集信息与具体异常定位。</p></div></div></div></section><section id="architecture" class="board architecture-board"><header class="chapter-head center"><div><h2>产品架构</h2><span>Product architecture</span></div><b>04</b></header><div class="architecture-tree"><h3>机器人智能管控平台</h3><div class="branch two"><article><h3>可视化大屏</h3><div class="tree-leaves"><span>综合状态</span><span>机器人列表</span><span>工作面监控</span><span>视频与采集</span><span>任务与报警</span></div></article><article><h3>场景管理后台</h3><div class="tree-leaves"><span>场景列表</span><span>场景部署</span><span>场景控制</span><span>控制配置</span><span>功能点参数</span></div></article></div><h3>场景 → 机器人 → 路线 / 任务点 → 执行与监控</h3><p>场景是组织入口，机器人是执行对象，任务与采集信息共同支撑现场判断。</p></div></section><section id="components" class="board "><header class="chapter-head "><div><h2>产品组件库</h2><span>Product Component Library</span></div><b>05</b></header><p class="section-lead">从原有后台和大屏整理展示规范，分别组织浅色操作界面与深色现场信息。</p><div class="component-library"><article class="palette"><h3>色彩与状态</h3><div class="swatches"><i style="background:#015CAB" title="#015CAB"></i><i style="background:#268AFF" title="#268AFF"></i><i style="background:#1ED6FF" title="#1ED6FF"></i><i style="background:#1E293B" title="#1E293B"></i><i style="background:#334155" title="#334155"></i><i style="background:#D1D5DC" title="#D1D5DC"></i><i style="background:#10B981" title="#10B981"></i><i style="background:#F59E0B" title="#F59E0B"></i><i style="background:#EF4444" title="#EF4444"></i></div><p>主操作蓝色 / 青蓝数据强调 / 中性文字层级</p><div class="state-chips"><span>正常 / 在线</span><span>需关注</span><span>离线</span></div></article><article><h3>按钮 / 搜索</h3><div class="button-samples"><button type="button" disabled>搜索</button><button type="button" disabled>重置</button><button type="button" disabled>＋ 添加功能点</button></div><div class="input-sample">请输入场景名称 <b>⌕</b></div><p>主操作、次操作和输入边界保持清晰。</p></article><article><h3>参数 / 列表</h3><table class="sample-table"><tr><th>参数名称</th><th>字段</th><th>输入方式</th></tr><tr><td>速度</td><td>0x8006</td><td>数字输入</td></tr><tr><td>方向</td><td>0x8006</td><td>选项配置</td></tr></table><p>以功能点归组，区分参数配置与操作配置。</p></article></div><div class="type-line"><b>苹方 PingFang SC</b><span>18 页面标题</span><span>16 模块标题</span><span>14 正文信息</span></div></section><section id="equipment" class="board "><header class="chapter-head "><div><h2>工作面巡检</h2><span>Robot inspection scenarios</span></div><b>06</b></header><div class="equipment-hero"><figure class="shot "><button data-image="./assets/robot-original/monitor.png" aria-label="放大查看工作面巡检场景与现场信息"><img src="./assets/robot-original/monitor.png" width="1920" height="1080" alt="工作面巡检场景与现场信息" loading="lazy"></button><figcaption>工作面巡检场景与现场信息</figcaption></figure><div><span>场景 / 机器人 / 任务</span><h3>让现场状态<br>与业务对象相互关联</h3><p>中央展示工作面与机器人位置，两侧组织视频、报警、环境采集及控制信息。</p></div></div></section><section id="deployment-flow" class="board flow-board"><header class="chapter-head "><div><h2>任务部署流程</h2><span>Task deployment flow</span></div><b>07</b></header><div class="flow"><div><b>01</b><h3>选择场景</h3><p>从场景列表定位工作面。</p></div><div><b>02</b><h3>关联机器人</h3><p>确认当前执行对象。</p></div><div><b>03</b><h3>配置任务点</h3><p>组织路线、任务点和参数。</p></div><div><b>04</b><h3>执行与监控</h3><p>结合现场状态查看执行信息。</p></div></div><div class="workflow-shots"><figure class="shot "><button data-image="./assets/robot-original/scenes.png" aria-label="放大查看场景列表"><img src="./assets/robot-original/scenes.png" width="1920" height="1080" alt="场景列表" loading="lazy"></button><figcaption>场景列表</figcaption></figure><figure class="shot "><button data-image="./assets/robot-original/deployment.png" aria-label="放大查看场景部署"><img src="./assets/robot-original/deployment.png" width="1920" height="1080" alt="场景部署" loading="lazy"></button><figcaption>场景部署</figcaption></figure></div></section><section id="control-flow" class="board flow-board"><header class="chapter-head "><div><h2>场景控制与配置</h2><span>Scene control and configuration</span></div><b>08</b></header><p class="section-lead">在明确场景与机器人的上下文中组织控制方式与参数，让对象选择、参数设置和状态查看各有位置。</p><div class="flow"><div><b>01</b><h3>确认对象</h3><p>先确定工作面与机器人。</p></div><div><b>02</b><h3>选择控制方式</h3><p>定点、音量或手动控制。</p></div><div><b>03</b><h3>设置参数</h3><p>速度、方向与操作配置。</p></div><div><b>04</b><h3>查看运行状态</h3><p>连接控制操作与设备反馈。</p></div></div><div class="workflow-shots"><figure class="shot "><button data-image="./assets/robot-original/control.png" aria-label="放大查看场景控制"><img src="./assets/robot-original/control.png" width="1920" height="1080" alt="场景控制" loading="lazy"></button><figcaption>场景控制</figcaption></figure><figure class="shot "><button data-image="./assets/robot-original/configuration.png" aria-label="放大查看控制配置"><img src="./assets/robot-original/configuration.png" width="1920" height="1080" alt="控制配置" loading="lazy"></button><figcaption>控制配置</figcaption></figure></div></section><section id="framework" class="board "><header class="chapter-head "><div><h2>产品结构框架</h2><span>Product structure framework</span></div><b>09</b></header><div class="framework-copy"><p>固定侧栏承载业务入口，顶部定位当前页面，内容区以卡片和分组组织任务。把导航、对象与操作分开，保持稳定的阅读顺序。</p></div><div class="exploded-layout"><div class="frame-layer layer-back"><span>导航与定位层</span></div><div class="frame-layer layer-middle"><span>场景与对象层</span></div><div class="frame-layer layer-front"><figure class="shot "><button data-image="./assets/robot-original/configuration.png" aria-label="放大查看控制配置内容层"><img src="./assets/robot-original/configuration.png" width="1920" height="1080" alt="控制配置内容层" loading="lazy"></button><figcaption>控制配置内容层</figcaption></figure></div></div></section><section id="aggregate" class="board "><header class="chapter-head "><div><h2>产品聚合页</h2><span>Product aggregation</span></div><b>10</b></header><div class="aggregate-layout"><div><h3>从业务对象<br>到现场状态</h3><div class="object-map"><span>场景</span><i>↓</i><span>机器人 / 关联设备</span><i>↓</i><span>路线 / 任务点</span><i>↓</i><span>执行 / 监控 / 采集</span></div><p>大屏聚合机器人状态与任务信息，后台负责场景关联、参数及控制方式。</p></div><figure class="shot "><button data-image="./assets/robot-original/overview.png" aria-label="放大查看机器人智能管控总览"><img src="./assets/robot-original/overview.png" width="1920" height="1080" alt="机器人智能管控总览" loading="lazy"></button><figcaption>机器人智能管控总览</figcaption></figure></div></section><section id="home-poster" class="board poster"><header class="chapter-head "><div><h2>场景管理</h2><span>Scene management</span></div><b>11</b></header><div class="laptop"><div class="laptop-screen"><figure class="shot "><button data-image="./assets/robot-original/scenes.png" aria-label="放大查看场景列表完整界面"><img src="./assets/robot-original/scenes.png" width="1920" height="1080" alt="场景列表完整界面" loading="lazy"></button><figcaption>场景列表完整界面</figcaption></figure></div><div class="laptop-base"></div></div><p class="poster-caption">通过场景列表组织业务入口，连接部署与控制任务。</p></section><section id="monitor-detail" class="board "><header class="chapter-head "><div><h2>现场可视</h2><span>Site visualization</span></div><b>12</b></header><div class="detail-layout"><div><h3>围绕工作面<br>建立信息层次</h3><p>摄像头与现场画面、报警与环境采集、机器人状态和控制信息分区组织，中央主场景保持为视觉锚点。</p><div class="mini-list"><span>现场画面</span><span>采集信息</span><span>设备状态</span><span>控制入口</span></div></div><figure class="shot "><button data-image="./assets/robot-original/monitor.png" aria-label="放大查看工作面巡检监控完整界面"><img src="./assets/robot-original/monitor.png" width="1920" height="1080" alt="工作面巡检监控完整界面" loading="lazy"></button><figcaption>工作面巡检监控完整界面</figcaption></figure></div></section><section id="control-poster" class="board poster"><header class="chapter-head "><div><h2>场景控制</h2><span>Scene control</span></div><b>13</b></header><div class="laptop"><div class="laptop-screen"><figure class="shot "><button data-image="./assets/robot-original/control.png" aria-label="放大查看场景控制完整界面"><img src="./assets/robot-original/control.png" width="1920" height="1080" alt="场景控制完整界面" loading="lazy"></button><figcaption>场景控制完整界面</figcaption></figure></div><div class="laptop-base"></div></div><p class="poster-caption">控制对象、速度、方向与启停操作在同一任务上下文中呈现。</p></section><section id="configuration" class="board "><header class="chapter-head "><div><h2>全局配置设计</h2><span>Global configuration design</span></div><b>14</b></header><div class="detail-layout"><div><h3>用分组建立<br>清晰的配置秩序</h3><p>以功能点归组参数配置与操作配置，字段、输入方式和范围保持对应，添加与编辑入口靠近相关内容。</p><div class="mini-list"><span>功能点分组</span><span>参数与操作</span><span>输入与范围</span></div></div><figure class="shot "><button data-image="./assets/robot-original/configuration.png" aria-label="放大查看场景控制配置完整界面"><img src="./assets/robot-original/configuration.png" width="1920" height="1080" alt="场景控制配置完整界面" loading="lazy"></button><figcaption>场景控制配置完整界面</figcaption></figure></div></section><section id="deployment-poster" class="board poster"><header class="chapter-head "><div><h2>场景部署</h2><span>Scene deployment</span></div><b>15</b></header><div class="laptop"><div class="laptop-screen"><figure class="shot "><button data-image="./assets/robot-original/deployment.png" aria-label="放大查看场景部署完整界面"><img src="./assets/robot-original/deployment.png" width="1920" height="1080" alt="场景部署完整界面" loading="lazy"></button><figcaption>场景部署完整界面</figcaption></figure></div><div class="laptop-base"></div></div><p class="poster-caption">将场景、机器人与任务点组织到同一部署页面。</p></section><section id="motion" class="board "><header class="chapter-head "><div><h2>动态设计效果</h2><span>Visualization in motion</span></div><b>16</b></header><p class="section-lead">保留原稿中的两种主视觉动效：五组机器人顺时针环绕，悬停暂停并放大；橙色机器人沿轨道巡检移动。</p><div class="motion-toolbar"><div><button data-motion-view="overview" class="active">机器人环绕</button><button data-motion-view="monitor">工作面巡检</button></div><button data-motion aria-pressed="false">播放动效</button></div><div class="motion-frame"><iframe src="./robot-demo.html?embed=1&autoplay=1&v=orbit1" title="机器人环绕与工作面巡检动效" loading="lazy"></iframe></div><div class="motion-foot"><span data-motion-status>加载后可播放环绕与巡检动效</span><a href="./robot-demo.html" target="_blank" rel="noopener">独立窗口查看 ↗</a></div></section><section id="other" class="board other-board"><header class="chapter-head center"><div><h2>其他页面</h2><span>Other pages</span></div><b>17</b></header><div class="all-screens"><figure class="shot "><button data-image="./assets/robot-original/overview.png" aria-label="放大查看管控总览"><img src="./assets/robot-original/overview.png" width="1920" height="1080" alt="管控总览" loading="lazy"></button><figcaption>管控总览</figcaption></figure><figure class="shot "><button data-image="./assets/robot-original/monitor.png" aria-label="放大查看工作面监控"><img src="./assets/robot-original/monitor.png" width="1920" height="1080" alt="工作面监控" loading="lazy"></button><figcaption>工作面监控</figcaption></figure><figure class="shot "><button data-image="./assets/robot-original/scenes.png" aria-label="放大查看场景列表"><img src="./assets/robot-original/scenes.png" width="1920" height="1080" alt="场景列表" loading="lazy"></button><figcaption>场景列表</figcaption></figure><figure class="shot "><button data-image="./assets/robot-original/deployment.png" aria-label="放大查看场景部署"><img src="./assets/robot-original/deployment.png" width="1920" height="1080" alt="场景部署" loading="lazy"></button><figcaption>场景部署</figcaption></figure><figure class="shot "><button data-image="./assets/robot-original/control.png" aria-label="放大查看场景控制"><img src="./assets/robot-original/control.png" width="1920" height="1080" alt="场景控制" loading="lazy"></button><figcaption>场景控制</figcaption></figure><figure class="shot "><button data-image="./assets/robot-original/configuration.png" aria-label="放大查看控制配置"><img src="./assets/robot-original/configuration.png" width="1920" height="1080" alt="控制配置" loading="lazy"></button><figcaption>控制配置</figcaption></figure><figure class="shot "><button data-image="./assets/robot-original/login.jpeg" aria-label="放大查看系统登录"><img src="./assets/robot-original/login.jpeg" width="1920" height="1080" alt="系统登录" loading="lazy"></button><figcaption>系统登录</figcaption></figure></div><div class="ending"><h3>感谢观看</h3><p>机器人智能管控平台 · 朱宁</p><a href="./projects.html#robot">返回全部项目 ↗</a></div></section></main><nav class="case-tools" aria-label="项目浏览"><a href="./projects.html#robot" aria-label="返回项目">←</a><button data-zoom aria-label="放大展板" aria-pressed="false">⌕</button><a href="#top" aria-label="回到顶部">↑</a></nav><dialog id="original-lightbox" aria-label="设计稿大图"><button class="close" aria-label="关闭设计稿预览">关闭 ×</button><img alt="原设计稿放大预览"></dialog><script src="./robot-drone.js" defer></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="机器人智能管控平台设计案例：面向煤矿工作面巡检场景，包含项目背景、使用群体、设计目标、产品结构、视觉规范，以及 3 套大屏与 4 个管理页面的完整界面。">
+<title>机器人智能管控平台 · 朱宁作品集</title>
+<link rel="icon" href="./assets/ui/cursor-black.svg">
+<link rel="stylesheet" href="./robot-case.css?v=20261205">
+</head>
+<body id="top">
+<main class="story">
+
+  <!-- 首屏 -->
+  <section class="hero" aria-label="项目首屏视觉">
+    <h1 class="sr-only">机器人智能管控平台</h1>
+    <img src="./assets/robot/hero.webp" width="1920" height="1080" alt="机器人智能管控平台首屏视觉：浅灰网格背景上斜向展开的场景列表界面，配蓝色立体几何元素" fetchpriority="high" decoding="async">
+  </section>
+
+  <!-- 项目信息 -->
+  <section class="lede" aria-labelledby="lede-title">
+    <h2 class="lede-title" id="lede-title">机器人智能管控平台<span>Robot Intelligent Management Platform</span></h2>
+    <p class="lede-copy">面向煤矿工作面巡检的机器人管控平台。用「场景」把机器人、路线与任务点组织到一起，深色大屏承接现场监控与远程接管，浅色后台承接场景部署与控制配置，让配置、执行、回看成为一条连续的路径。</p>
+    <div class="lede-meta">
+      <div><b>项目类型</b><p>工业 B 端 · 机器人管控<br>可视化大屏 + 管理后台</p></div>
+      <div><b>工作内容</b><p>需求分析 / 交互设计<br>UI 设计 / 可视化大屏</p></div>
+      <div><b>项目阶段</b><p>部分需求与设计阶段<br>界面稿与规范已产出</p></div>
+      <div><b>界面范围</b><p>3 套大屏界面<br>5 个管理页面</p></div>
+    </div>
+  </section>
+
+  <!-- 01 项目背景 -->
+  <section class="ch" id="background">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">About The Project</span>
+        <h2>项目背景</h2>
+      </div>
+      <b class="ch-no">01</b>
+    </header>
+
+    <div class="prose">
+      <p>煤矿工作面巡检是一项高风险、重复性强的作业。工作面照度低、粉尘与水雾重，人员长时间停留存在安全风险，用机器人替代人工完成可见光与红外巡检，已经是这类场景的常规配置。</p>
+      <p>但机器人跑起来，并不等于现场管理形成了闭环。真正的断层发生在三处：场景与设备的关系散落在台账里，任务下发与执行状态不同步，视频与报警缺少统一入口。值守人员要在几个系统之间来回切换，才能判断一次巡检是否成立。</p>
+      <p>项目以场景作为组织入口，把机器人、路线、任务点与功能点挂在同一个场景下。可视化大屏承接现场监控与远程接管，管理后台承接场景部署与控制配置，两端指向同一套对象。</p>
+    </div>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>场景是唯一的组织单位</h3>
+        <p>机器人、路线、任务点、功能点统一挂在场景下，避免设备台账与任务台账各存一份。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>配置与执行共用一套对象</h3>
+        <p>后台完成部署与参数配置，大屏承接执行与实时状态，两端看到的是同一个场景。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>状态先于装饰</h3>
+        <p>在线与离线、执行中与已完成、正常与需关注，用固定的颜色与固定的位置表达。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 使用群体 -->
+  <section class="ch" id="users">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">Product User Groups</span>
+        <h2>使用群体</h2>
+        <p class="note">同一条巡检业务上有三种人：盯着现场的人、配场景的人、维护设备的人。界面按「看 / 配 / 查」三种动作区分信息重点。</p>
+      </div>
+      <b class="ch-no">02</b>
+    </header>
+
+    <div class="roles">
+      <article>
+        <small>INSPECTION OPERATOR</small>
+        <h3>巡检值守人员</h3>
+        <dl>
+          <dt>主要动作</dt>
+          <dd>看现场、看执行、必要时接管</dd>
+          <dt>关注信息</dt>
+          <dd>机器人在线状态、当前任务、视频画面、报警与执行进度。</dd>
+        </dl>
+      </article>
+      <article>
+        <small>SCENE CONFIGURATOR</small>
+        <h3>场景配置人员</h3>
+        <dl>
+          <dt>主要动作</dt>
+          <dd>建场景、绑机器人、配任务点</dd>
+          <dt>关注信息</dt>
+          <dd>场景选择、机器人关联、路线与任务点、控制功能点及参数。</dd>
+        </dl>
+      </article>
+      <article>
+        <small>EQUIPMENT MAINTAINER</small>
+        <h3>设备维护人员</h3>
+        <dl>
+          <dt>主要动作</dt>
+          <dd>查通信、定位异常、处理报警</dd>
+          <dt>关注信息</dt>
+          <dd>设备状态、所属场景、采集信息与具体异常位置。</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 设计目标 -->
+  <section class="ch" id="goals">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">Design Goals &amp; Reasoning</span>
+        <h2>设计目标与思路</h2>
+        <p class="note">把四种业务动作翻译成三条设计判断，再由现场约束逐条推导出界面落点。</p>
+      </div>
+      <b class="ch-no">03</b>
+    </header>
+
+    <div class="goal">
+      <div>
+        <h3>业务动作</h3>
+        <ul>
+          <li>场景关联</li>
+          <li>任务下发</li>
+          <li>现场监控</li>
+          <li>远程控制</li>
+        </ul>
+      </div>
+      <div class="strategy">
+        <h3>设计策略</h3>
+        <ul>
+          <li>用场景收敛对象，不平铺设备</li>
+          <li>用同一套状态语义，贯穿两端</li>
+          <li>让接管动作常驻，不藏在弹层里</li>
+        </ul>
+      </div>
+      <div>
+        <h3>体验结果</h3>
+        <ul>
+          <li>对象明确</li>
+          <li>层级稳定</li>
+          <li>状态可见</li>
+          <li>路径连续</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reason">
+      <div class="reason-row">
+        <div class="reason-cell">
+          <b>CONSTRAINT 01</b>
+          <h3>照度低、粉尘水雾重，人员进入受限</h3>
+          <p>靠人工观察获得现场判断的成本极高，视频是主要信息来源。</p>
+        </div>
+        <div class="reason-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="reason-cell">
+          <b>DECISION 01</b>
+          <h3>机器人替代人工，但人必须留在环内</h3>
+          <p>不做全自动黑箱，保留观察、接管、干预三个动作。</p>
+        </div>
+        <div class="reason-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="reason-cell is-landing">
+          <b>LANDING 01</b>
+          <h3>工作面巡检大屏</h3>
+          <p>视频墙、机器人位置、环境采集与接管入口同屏。</p>
+        </div>
+      </div>
+
+      <div class="reason-row">
+        <div class="reason-cell">
+          <b>CONSTRAINT 02</b>
+          <h3>一个工作面涉及多台机器人、多条路线</h3>
+          <p>设备与任务各自成表，关系靠人记忆维持。</p>
+        </div>
+        <div class="reason-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="reason-cell">
+          <b>DECISION 02</b>
+          <h3>用场景收敛对象，不平铺设备</h3>
+          <p>所有执行要素挂在场景下，进入场景即获得完整上下文。</p>
+        </div>
+        <div class="reason-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="reason-cell is-landing">
+          <b>LANDING 02</b>
+          <h3>场景列表与场景部署</h3>
+          <p>列表承载检索与维护，部署承载路线、任务点与机器人绑定。</p>
+        </div>
+      </div>
+
+      <div class="reason-row">
+        <div class="reason-cell">
+          <b>CONSTRAINT 03</b>
+          <h3>配置参数与执行状态分散在不同角色手中</h3>
+          <p>配置改一次参数，值守人员并不知道执行结果是否变化。</p>
+        </div>
+        <div class="reason-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="reason-cell">
+          <b>DECISION 03</b>
+          <h3>配置与执行共用同一套对象模型</h3>
+          <p>参数、功能点与任务指向同一实体，避免重复录入。</p>
+        </div>
+        <div class="reason-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="reason-cell is-landing">
+          <b>LANDING 03</b>
+          <h3>场景控制与场景控制配置</h3>
+          <p>配置侧维护功能点参数，执行侧按任务追溯结果与异常。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 产品结构 -->
+  <section class="ch" id="structure">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">Product Structure</span>
+        <h2>产品结构</h2>
+        <p class="note">两端一体：大屏负责「看现场」，后台负责「配场景」。入口按侧栏业务模块划分，部署与控制从场景列表直接进入。</p>
+      </div>
+      <b class="ch-no">04</b>
+    </header>
+
+    <div class="tree">
+      <article>
+        <h3>可视化大屏</h3>
+        <em>VISUALIZATION · DARK</em>
+        <ul>
+          <li><span>01</span>系统登录</li>
+          <li><span>02</span>管控总览：状态、机器人列表、场景任务监控</li>
+          <li><span>03</span>工作面巡检：视频墙、场景、报警与接管</li>
+          <li><span>04</span>历史报警 / 计划任务 / 历史任务</li>
+        </ul>
+      </article>
+      <article>
+        <h3>管理后台</h3>
+        <em>MANAGEMENT · LIGHT</em>
+        <ul>
+          <li><span>01</span>场景列表</li>
+          <li><span>02</span>场景部署</li>
+          <li><span>03</span>场景控制</li>
+          <li><span>04</span>场景控制配置</li>
+          <li><span>05</span>设备管理 / 路线任务 / 计划调度 / 数据报表</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="path">
+      <strong>场景</strong><i>→</i>机器人<i>→</i>路线 / 任务点<i>→</i>执行与监控
+    </div>
+  </section>
+
+  <!-- 05 视觉规范 -->
+  <section class="ch" id="visual">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">Visual System</span>
+        <h2>视觉规范</h2>
+        <p class="note">两套形态共用一套状态语义：深色承担现场与实时，浅色承担长时间操作与信息密度。同一种状态，在两套形态里保持同一种颜色。</p>
+      </div>
+      <b class="ch-no">05</b>
+    </header>
+
+    <div class="spec">
+      <div class="spec-block is-deep">
+        <h3>深色 · 大屏形态</h3>
+        <small>DASHBOARD / ON-SITE</small>
+        <div class="swatches">
+          <div><i style="background:#051926"></i><em>#051926</em></div>
+          <div><i style="background:#0A2335"></i><em>#0A2335</em></div>
+          <div><i style="background:#015CAB"></i><em>#015CAB</em></div>
+          <div><i style="background:#268AFF"></i><em>#268AFF</em></div>
+          <div><i style="background:#1ED6FF"></i><em>#1ED6FF</em></div>
+        </div>
+        <p class="spec-legend">底色 / 面板 / 主操作 / 数据蓝 / 强调青。面板之间只用 1px 描边区分，不叠加强投影，保证远距离阅读时的层次干净。</p>
+        <div class="state-row">
+          <span class="s-ok">正常</span>
+          <span class="s-warn">需关注</span>
+          <span class="s-err">离线</span>
+        </div>
+      </div>
+
+      <div class="spec-block">
+        <h3>浅色 · 后台形态</h3>
+        <small>MANAGEMENT / OPERATION</small>
+        <div class="swatches">
+          <div><i style="background:#F5F7FA"></i><em>#F5F7FA</em></div>
+          <div><i style="background:#FFFFFF"></i><em>#FFFFFF</em></div>
+          <div><i style="background:#EEF6FF"></i><em>#EEF6FF</em></div>
+          <div><i style="background:#D1D5DC"></i><em>#D1D5DC</em></div>
+          <div><i style="background:#303133"></i><em>#303133</em></div>
+        </div>
+        <p class="spec-legend">页面底 / 卡片 / 选中行 / 边框 / 正文。侧栏保持深色，与登录页和大屏形成连续，进入内容区即切换为白底高密度表格。</p>
+        <div class="state-row">
+          <span class="s-ok">在线</span>
+          <span class="s-warn">未开始</span>
+          <span class="s-err">已过期</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div>
+        <h3>操作与输入</h3>
+        <small>BUTTON / FIELD</small>
+        <div class="btn-row">
+          <button class="sample-btn" type="button" tabindex="-1">＋ 新增场景</button>
+          <button class="sample-btn is-ghost" type="button" tabindex="-1">重置</button>
+          <button class="sample-btn is-link" type="button" tabindex="-1">部署</button>
+        </div>
+        <div class="sample-field">请输入场景名称</div>
+        <p class="field-note">主操作固定蓝色，次操作描边，行内动作降为文字按钮。搜索与重置成对出现，新增入口始终停留在内容区右上角。</p>
+      </div>
+      <div>
+        <h3>参数配置表</h3>
+        <small>PARAMETER TABLE</small>
+        <table class="table-sample">
+          <thead>
+            <tr><th>参数名称</th><th>参数字段</th><th>输入方式</th><th>参数范围</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>速度</td><td>0x8006</td><td>输入框</td><td>0–1</td></tr>
+            <tr><td>方向</td><td>0x8006</td><td>输入框</td><td>0–1</td></tr>
+            <tr><td>启动</td><td>0x8006</td><td>输入框</td><td>0–1</td></tr>
+          </tbody>
+        </table>
+        <p class="field-note">参数与操作分表管理，字段、输入方式、范围、格式逐列对应协议，新增入口落在分组内。</p>
+      </div>
+    </div>
+
+    <div class="comp" style="grid-template-columns:1fr 1fr">
+      <div>
+        <h3>字阶</h3>
+        <small>TYPE SCALE</small>
+        <ul class="type-scale">
+          <li><b style="font-size:22px">管控总览</b><span>页面标题</span></li>
+          <li><b style="font-size:17px">综合状态数据</b><span>模块标题</span></li>
+          <li><b style="font-size:14px">机器人名称 / 任务进度</b><span>表头与标签</span></li>
+          <li><b style="font-size:13px">字段值、时间与单位</b><span>正文与数值</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>栅格与容器</h3>
+        <small>GRID / CONTAINER</small>
+        <p class="field-note" style="font-size:13px;line-height:2;color:#71717a">大屏按 1920×1080 设计，信息分区贴合屏幕四边，中央场景区保持为唯一视觉锚点，四周面板宽度按信息类型固定。后台采用深色侧栏 + 浅色内容区，内容区以卡片承载筛选与表格，字段列宽按业务含义对齐，避免随内容跳动。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 大屏 · 系统登录 -->
+  <section class="ch" id="login">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">可视化大屏 · 01 / Visualization</span>
+        <h2>系统登录</h2>
+        <p class="note">登录页是唯一不需要信息密度的界面，它承担的是「进入现场」的识别感，因此保留与后续大屏一致的深色底。</p>
+      </div>
+      <b class="ch-no">06</b>
+    </header>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/robot/login.webp" aria-label="放大查看系统登录界面">
+        <img src="./assets/robot/login.webp" width="1920" height="1080" alt="机器人智能运行监控系统登录页：左侧为机器人操作人员三维场景，右侧为用户名、密码、验证码登录卡片" decoding="async">
+      </button>
+      <figcaption>系统登录 · 深色场景 + 登录卡片</figcaption>
+    </figure>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>场景先行</h3>
+        <p>左侧用机器人、操作人员与立体几何体交代「机器换人」的业务含义，右侧才出现表单，先建立情境再要求输入。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>字段保持最短路径</h3>
+        <p>用户名、密码、验证码三项纵向排列，登录按钮占满卡片宽度，没有多余入口与分支。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>与后续页面连续</h3>
+        <p>深蓝底、青蓝描边与切角卡片延续到大屏，登录不是一张孤立的品牌页。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 大屏 · 管控总览 -->
+  <section class="ch" id="overview">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">可视化大屏 · 02 / Visualization</span>
+        <h2>管控总览</h2>
+        <p class="note">总览只回答三个问题：有多少机器人在跑、跑到哪一步、有没有异常。所有面板围绕这三问排布。</p>
+      </div>
+      <b class="ch-no">07</b>
+    </header>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/robot/overview.webp" aria-label="放大查看管控总览界面">
+        <img src="./assets/robot/overview.webp" width="1920" height="1080" alt="机器人智能管控平台管控总览大屏：左侧综合状态与机器人列表，中央三维场景与机器人分布，右侧任务统计与报警信息，下方场景任务监控表" decoding="async">
+      </button>
+      <figcaption>管控总览 · 综合状态、机器人分布、场景任务监控</figcaption>
+    </figure>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>结论放在最左</h3>
+        <p>综合状态数据用四块数字先给结论：充电、运行/空闲、信号中断、告警数量，左侧竖排图标负责在模块之间快速跳转。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>中央场景是锚点</h3>
+        <p>三维场景承载机器人分布与「切换至场景」，周围四张机器人卡片作为快捷入口，视觉重心与操作入口是同一处。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>明细落在下沿</h3>
+        <p>场景任务监控、任务点任务总数、报警信息与通过率沿下沿分区，值守人员按行逐条核对，不与上方状态抢注意力。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 大屏 · 工作面巡检 -->
+  <section class="ch" id="inspection">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">可视化大屏 · 03 / Visualization</span>
+        <h2>工作面巡检</h2>
+        <p class="note">这一屏是值守人员停留最久的界面，同时承担看现场、看执行、能接管三件事。</p>
+      </div>
+      <b class="ch-no">08</b>
+    </header>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/robot/monitor.webp" aria-label="放大查看工作面巡检监控界面">
+        <img src="./assets/robot/monitor.webp" width="1920" height="1080" alt="工作面巡检机器人监控系统：左侧四路摄像头画面，中央三维工作面场景与轨道机器人，下方激光扫描与任务监控，右侧报警列表、环境采集与手动控制" decoding="async">
+      </button>
+      <figcaption>工作面巡检机器人监控系统 · 视频墙、三维工作面、报警与接管</figcaption>
+    </figure>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>视频墙固定占位</h3>
+        <p>左侧四路画面按固定顺序排列，编号、状态与所属场景压在同一行，缩略图作为切换入口，异常先被看见再被点开。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>中央场景做坐标</h3>
+        <p>工作面按真实走向绘制，轨道机器人与位置标注叠加其上，告警条固定在场景顶部，不随面板滚动离开视线。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>接管与采集同屏</h3>
+        <p>右侧依次是报警列表、安环采集、机器人基本信息与手动控制，急停与速度调节常驻，不需要进入二级页面。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 后台 · 场景列表 -->
+  <section class="ch" id="scenes">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">管理后台 · 01 / Management</span>
+        <h2>场景列表</h2>
+        <p class="note">后台的入口页，只做两件事：找到场景，维护场景。列表行同时是后续部署与控制的起点。</p>
+      </div>
+      <b class="ch-no">09</b>
+    </header>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/robot/scenes.webp" aria-label="放大查看场景列表界面">
+        <img src="./assets/robot/scenes.webp" width="1920" height="1080" alt="场景列表后台页面：深色侧栏业务模块、顶部场景标签切换、筛选与新增场景按钮、场景表格含编辑部署删除操作" decoding="async">
+      </button>
+      <figcaption>场景列表 · 场景标签、名称检索、列表与行内操作</figcaption>
+    </figure>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>标签切换场景组</h3>
+        <p>顶部按场景组横向切换，检索与重置成对出现，新增场景固定在内容区右上角，视觉动线从左上到右上一条直线。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>列对应管理动作</h3>
+        <p>场景名称、场景描述、机器人数量、场景设备数量、创建时间与操作，字段即为判断依据，不做与动作无关的装饰。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>从行内直达下一步</h3>
+        <p>每行提供编辑、部署、删除三个动作，部署作为主路径加蓝，避免必须回到菜单重新进入。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 后台 · 场景部署 -->
+  <section class="ch" id="deployment">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">管理后台 · 02 / Management</span>
+        <h2>场景部署</h2>
+        <p class="note">把「场景—机器人—任务点」的关系一次性落到位：先定对象，再在轨道上落点，最后在同一屏里完成调试。</p>
+      </div>
+      <b class="ch-no">10</b>
+    </header>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/robot/deployment.webp" aria-label="放大查看场景部署界面">
+        <img src="./assets/robot/deployment.webp" width="1920" height="1080" alt="场景部署页面：顶部场景与机器人选择，中部轨道时间轴与机器人位置卡，下方分体摄像头、机器人控制盘与云台控制" decoding="async">
+      </button>
+      <figcaption>场景部署 · 轨道落点、分体摄像头、机器人控制与云台参数</figcaption>
+    </figure>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>先选对象再落点</h3>
+        <p>场景与机器人两个下拉固定在页面顶部，任何操作都在明确的上下文中进行，避免「改错机器人」。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>路线是一条可视时间轴</h3>
+        <p>轨道以里程呈现，机器人位置与状态卡悬停在当前里程上，任务点按里程追加，部署结果直接可读。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>调试与配置同屏</h3>
+        <p>分体摄像头、方向控制盘、速度滑块与云台参数（缩放、亮度、背光补偿、宽动态）在一屏内完成，不用反复切页。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 后台 · 场景控制 -->
+  <section class="ch" id="control">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">管理后台 · 03 / Management</span>
+        <h2>场景控制</h2>
+        <p class="note">执行阶段的控制台。把「这台机器人现在怎么样」和「我要它做什么」放进同一个视野。</p>
+      </div>
+      <b class="ch-no">11</b>
+    </header>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/robot/control.webp" aria-label="放大查看场景控制界面">
+        <img src="./assets/robot/control.webp" width="1600" height="900" alt="场景控制页面：顶部健康、通讯、工作状态与现场声音四张卡片，中部轨道与机器人位置，下方摄像头监控与机器人控制面板" decoding="async">
+      </button>
+      <figcaption>场景控制 · 状态卡、轨道位置、摄像头与定点控制</figcaption>
+    </figure>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>四张卡先给健康度</h3>
+        <p>健康、通讯、工作状态与现场声音并列，报警数量、电量、在线状态与执行任务写在卡内，先判断能不能干活。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>轨道是共用坐标</h3>
+        <p>机器人位置标在同一条轨道上，路径与机器人选择放在右侧，切换对象不改变坐标参照。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>控制按模式分区</h3>
+        <p>定点与手动作为标签切换，参数（速度、方向）与操作（启动、停止）上下分区，减少误触。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 后台 · 场景控制配置 -->
+  <section class="ch" id="configuration">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">管理后台 · 04 / Management</span>
+        <h2>场景控制配置</h2>
+        <p class="note">把控制动作拆成可配置的功能点，让不同机器人在同一套协议下复用同一种控制方式。</p>
+      </div>
+      <b class="ch-no">12</b>
+    </header>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/robot/configuration.webp" aria-label="放大查看场景控制配置界面">
+        <img src="./assets/robot/configuration.webp" width="1920" height="1080" alt="场景控制配置页面：选择机器人，功能点分组折叠，参数配置与操作配置两张表格列出参数名称、字段、输入方式、范围与格式" decoding="async">
+      </button>
+      <figcaption>场景控制配置 · 功能点分组、参数配置与操作配置</figcaption>
+    </figure>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>按功能点分组</h3>
+        <p>定点、移动等按功能点折叠，每组独立维护，新增功能点落在页面右上角，与列表页保持同一位置习惯。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>参数与操作分表</h3>
+        <p>参数配置（速度、方向）与操作配置（启动、停止）分成两张表，避免「配置项」与「执行项」混在同一列里。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>字段直接对齐协议</h3>
+        <p>参数字段以十六进制地址记录，范围、格式与输入方式逐列对应，配置结果可直接交给下发环节。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 收尾 -->
+  <section class="closing">
+    <h2>让现场判断发生在同一块屏幕上</h2>
+    <p>这个项目的取舍始终围绕一件事：值守人员能不能在一屏之内完成「看到—判断—接管」，配置人员能不能在一条路径里完成「建场景—部署—改参数」。深色大屏与浅色后台不是两种风格，而是同一条业务链路的两个视角。</p>
+    <div class="closing-links">
+      <a href="./projects.html#robot">← 返回全部项目</a>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </section>
+
+</main>
+
+<nav class="case-tools" aria-label="项目浏览">
+  <a class="case-tool" href="./projects.html#robot" aria-label="返回项目">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 5.5 4 12l6.5 6.5"/><path d="M4 12h16"/></svg>
+    <span class="case-tool-tip" aria-hidden="true">返回项目</span>
+  </a>
+  <button class="case-tool" type="button" data-case-zoom aria-label="放大查看" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg>
+    <span class="case-tool-tip" aria-hidden="true">放大查看</span>
+  </button>
+  <a class="case-tool" href="#top" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5V4.5"/><path d="M5.5 11 12 4.5 18.5 11"/></svg>
+    <span class="case-tool-tip" aria-hidden="true">回到顶部</span>
+  </a>
+</nav>
+
+<dialog class="lightbox" id="shot-lightbox" aria-label="设计稿大图">
+  <button class="lightbox-close" type="button" aria-label="关闭">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <img alt="">
+</dialog>
+
+<script>
+(function () {
+  var zoomBtn = document.querySelector("[data-case-zoom]");
+  if (zoomBtn) {
+    zoomBtn.addEventListener("click", function () {
+      var on = document.body.classList.toggle("is-zoomed");
+      zoomBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) window.scrollTo({ left: 0, top: window.scrollY });
+    });
+  }
+
+  var dialog = document.getElementById("shot-lightbox");
+  var dialogImg = dialog ? dialog.querySelector("img") : null;
+  var closeBtn = dialog ? dialog.querySelector(".lightbox-close") : null;
+
+  document.querySelectorAll(".shot-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!dialog || !dialogImg) return;
+      dialogImg.src = btn.getAttribute("data-full");
+      dialogImg.alt = btn.querySelector("img") ? btn.querySelector("img").alt : "";
+      if (typeof dialog.showModal === "function") dialog.showModal();
+    });
+  });
+
+  if (closeBtn && dialog) {
+    closeBtn.addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+})();
+</script>
+</body>
+</html>
