@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="机器人智能管控平台设计案例：面向煤矿工作面巡检场景，包含项目背景、使用群体、设计目标、产品结构、视觉规范，以及 3 套大屏与 4 个管理页面的完整界面。">
+<meta name="description" content="机器人智能管控平台设计案例：面向煤矿工作面巡检场景，包含项目背景、使用群体、设计目标、产品结构、视觉规范，以及 3 套大屏与 5 个管理页面的完整界面。">
 <title>机器人智能管控平台 · 朱宁作品集</title>
 <link rel="icon" href="./assets/ui/cursor-black.svg">
-<link rel="stylesheet" href="./robot-case.css?v=20261205">
+<link rel="stylesheet" href="./robot-case.css?v=2026120514">
 </head>
 <body id="top">
 <main class="story">
@@ -254,7 +254,8 @@
           <li><span>02</span>场景部署</li>
           <li><span>03</span>场景控制</li>
           <li><span>04</span>场景控制配置</li>
-          <li><span>05</span>设备管理 / 路线任务 / 计划调度 / 数据报表</li>
+          <li><span>05</span>机器人运行数据：电量趋势、状态分布与运行明细</li>
+          <li><span>06</span>设备管理 / 路线任务 / 计划调度</li>
         </ul>
       </article>
     </div>
@@ -310,6 +311,14 @@
           <span class="s-warn">未开始</span>
           <span class="s-err">已过期</span>
         </div>
+        <div class="state-row state-row-run">
+          <span class="s-ok">运行中</span>
+          <span class="s-info">充电中 / 待命</span>
+          <span class="s-warn">维护中</span>
+          <span class="s-err">异常</span>
+          <span class="s-idle">离线</span>
+        </div>
+        <p class="field-note">上一行是任务状态，下一行是机器人运行状态：绿为正常执行，蓝为充电或待命，橙为维护中，红为异常，灰为离线。</p>
       </div>
     </div>
 
@@ -620,10 +629,47 @@
     </div>
   </section>
 
+  <!-- 13 后台 · 机器人运行数据 -->
+  <section class="ch" id="report">
+    <header class="ch-head">
+      <div>
+        <span class="ch-kick">管理后台 · 05 / Management</span>
+        <h2>机器人运行数据</h2>
+        <p class="note">巡检跑起来之后，判断的重心从「此刻在做什么」转到「这段时间跑得怎么样」。这一页把趋势、状态构成与逐台明细收在同一屏里。</p>
+      </div>
+      <b class="ch-no">13</b>
+    </header>
+
+    <figure class="shot">
+      <button class="shot-btn" type="button" data-full="./assets/robot/report.webp" aria-label="放大查看机器人运行数据界面">
+        <img src="./assets/robot/report.webp" width="1920" height="1080" alt="机器人运行数据页面：顶部按场景切换 Tab，筛选栏含机器人、时间范围与导出，左侧电量趋势折线面积图，右侧机器人状态分布环形图，下方为运行状态明细表" decoding="async">
+      </button>
+      <figcaption>机器人运行数据 · 场景 Tab、电量趋势、状态分布与运行明细</figcaption>
+    </figure>
+
+    <div class="notes">
+      <div>
+        <b>01</b>
+        <h3>场景 Tab 决定整页口径</h3>
+        <p>顶部按场景切换（中央运输巡检、四零二矿场巡检、通风巷道监测、设备检测），切一次 Tab 就是换一套数据，不必在多张报表之间来回找。</p>
+      </div>
+      <div>
+        <b>02</b>
+        <h3>趋势只回答一个问题</h3>
+        <p>电量趋势固定 0–100%、按小时刻度，保留单条折线与面积填充。图越简单，越能在远距离或投影环境下读出「哪一段掉得快」。</p>
+      </div>
+      <div>
+        <b>03</b>
+        <h3>图例带数量，表格带位置</h3>
+        <p>环形图图例同时给状态名与台数；明细表把速度、温度、湿度与位置一并列出，异常与离线可直接定位到具体点位，不用再点进详情。</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 收尾 -->
   <section class="closing">
     <h2>让现场判断发生在同一块屏幕上</h2>
-    <p>这个项目的取舍始终围绕一件事：值守人员能不能在一屏之内完成「看到—判断—接管」，配置人员能不能在一条路径里完成「建场景—部署—改参数」。深色大屏与浅色后台不是两种风格，而是同一条业务链路的两个视角。</p>
+    <p>这个项目的取舍始终围绕一件事：值守人员能不能在一屏之内完成「看到—判断—接管」，配置人员能不能在一条路径里完成「建场景—部署—改参数」，跑完一天之后能不能在一页之内回答「这段跑得怎么样」。深色大屏与浅色后台不是两种风格，而是同一条业务链路的两个视角。</p>
     <div class="closing-links">
       <a href="./projects.html#robot">← 返回全部项目</a>
       <a href="#top">回到顶部 ↑</a>
